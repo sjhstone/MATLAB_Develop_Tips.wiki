@@ -27,7 +27,7 @@ Based on [Mix It Up and Mix It In](https://blogs.mathworks.com/developer/2015/07
 
 `土星 < 气态有环行星 < 有环行星 < 行星 < 球形天体 < 天体`
 
-而若使用Mixin风格，你会首先构造一些抽象类（abstract class），所谓抽象类一般是为了其子类服务的，抽象类中可以定义一系列子类通用的方法接口（method）和属性（attribute），而不会有其单独的类实例（class instance）。
+而若使用Mixin风格，你会首先构造一些抽象类（abstract class），所谓抽象类一般是为了其子类服务的，抽象类中可以定义一系列子类通用的方法接口（method）和属性（property/attribute/类域field），而不会有其单独的类实例（class instance）。
 
 * `抽象` `有环`（属性：`环径`）
 * `抽象` `气态`（属性：`气体种类[]`）
