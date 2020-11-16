@@ -1,0 +1,1 @@
+Some rights reserved. All contents are original unless explicitly specified.
