@@ -23,3 +23,35 @@ References:
 * [OpenMP in Visual C++](https://docs.microsoft.com/en-us/cpp/parallel/openmp/openmp-in-visual-cpp)
 * [OpenMP Support - Clang Documentation](https://clang.llvm.org/docs/OpenMPSupport.html)
 * [Install OpenMP Library on macOS Platform - MathWorks](https://www.mathworks.com/help/coder/ug/install-openmp-library-on-macos-platform.html)
+
+### Commands for compilation
+Remember to set environment variable to a suitable value first.
+```matlab
+setenv('OMP_NUM_THREADS', '4');
+```
+
+On UNIX-like systems
+```matlab
+mex CFLAGS="$CXXFLAGS -fopenmp" LDFLAGS="$LDFLAGS -fopenmp" src.c
+mex CXXFLAGS="$CXXFLAGS -fopenmp" LDFLAGS="$LDFLAGS -fopenmp" src.cpp
+```
+On Windows
+```matlab
+mex COMPFLAGS="$COMPFLAGS /openmp:experimental" src.c
+```
+
+### Implementation conflict consideration
+
+> Microsoft Visual C++ will by default link your objects to Microsoft's OpenMP implementation, gcc/g++ will typically link against libgomp (GNU OpenMP). MATLAB itself makes use of Intel's OpenMP implementation however, this can lead to incompatibilities when executing your MEX-file linked against Microsoft OpenMP or GOMP, in MATLAB. To prevent running into these incompatibilities we recommend you also use Intel's OpenMP implementation in your MEX-files. The following page on the Intel website explains how various non-Intel compilers and linkers (like gcc/g++ and Microsoft Visual C++) can be used to compile code for- and link against Intel's OpenMP:
+>
+> Source: https://www.mathworks.com/matlabcentral/answers/237411-can-i-make-use-of-openmp-in-my-matlab-mex-files#answer_190619
+
+### Thread-safe consideration
+> Examples of API function that do not allocate memory (and hence are thread-safe): `mxGetPr`, `mxGetPi`, `mxGetIr`, `mxGetJc`, `mxGetNumberOfDimensions`, etc.
+>
+> Examples of API functions that do allocate memory (and hence are not thread-safe): `mxArrayToString`, `mxCreateDoubleMatrix`, `mxCreateNumericArray` etc.
+>
+> Questionable:
+mxGetDimensions if mwSize does not match size_t
+>
+> Source: https://www.mathworks.com/matlabcentral/answers/237411-can-i-make-use-of-openmp-in-my-matlab-mex-files#answer_190663
