@@ -9,6 +9,9 @@ OpenMP implementation
 | MSVC 19 | ● | ● | --- | --- | --- | --- | --- | --- | --- |
 | Clang 12| ● | ● | ● | ● | ● | ● | ● | ￮ | --- |
 
+* Latest: [Improved OpenMP Support for C++ in Visual Studio](https://devblogs.microsoft.com/cppblog/improved-openmp-support-for-cpp-in-visual-studio/), 
+February 9th, 2021
+
 Operating system support
 | Compiler | GCC | ICC | MSVC | Clang |
 |-|-|-|-|-|
